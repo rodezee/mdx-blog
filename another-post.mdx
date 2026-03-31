@@ -1,0 +1,41 @@
+import { useState } from 'https://esm.sh/preact/hooks'
+
+export function DarkModeToggle() {
+  const [isDark, setIsDark] = useState(false);
+  
+  const toggleTheme = () => {
+    setIsDark(!isDark);
+    // KartonCSS respects data-theme="dark" on the body or parent elements!
+    if (!isDark) {
+      document.body.setAttribute('data-theme', 'dark');
+    } else {
+      document.body.removeAttribute('data-theme');
+    }
+  };
+
+  return (
+    <button onClick={toggleTheme} style={{ cursor: 'pointer' }}>
+      {isDark ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode'}
+    </button>
+  );
+}
+
+# Another Cool Post 🕶️
+
+You clicked the second link on the homepage and `mdx-gun` fetched this file instantly. Notice how smooth the transition was? That is because the browser doesn't do a hard reload—it just swaps out the virtual DOM nodes!
+
+Here is a quick look at some standard typography and layout elements supported natively by your setup.
+
+---
+
+### 🧱 Blockquotes & Code
+
+> "Good design is making something intelligible and memorable. Great design is making something memorable and meaningful." 
+> — Dieter Rams
+
+If you want to show code snippets, you can write them inline like `const gun = new MdxGun()` or as full blocks:
+
+```javascript
+function loadPost(id) {
+  window.location.hash = id;
+}

@@ -1,0 +1,78 @@
+import { useState } from 'https://esm.sh/preact/hooks'
+
+export function Claps() {
+  const [count, setCount] = useState(0);
+  
+  return (
+    <div style={{ 
+      border: '1px solid #ddd', 
+      padding: '1rem', 
+      borderRadius: '8px', 
+      textAlign: 'center',
+      background: '#fafafa',
+      margin: '1.5rem 0'
+    }}>
+      <p style={{ margin: '0 0 0.5rem 0' }}>Enjoyed this post? Give it a clap!</p>
+      <button 
+        onClick={() => setCount(count + 1)}
+        style={{ fontSize: '1.2rem', cursor: 'pointer' }}
+      >
+        👏 {count} Claps
+      </button>
+    </div>
+  );
+}
+
+# Welcome to the MDX Gun Blog! 🚀
+
+If you are reading this, it means the `mdx-gun` Web Component successfully intercepted the URL hash, fetched this file via AJAX, compiled the markdown, and rendered it dynamically in your browser. 
+
+No static site generators, no Next.js, and no complex build steps required. 
+
+---
+
+### 🎨 What makes this special?
+
+Traditionally, to get MDX running on a blog, you need a heavy Node.js environment to compile the pages before uploading them to a server. 
+
+This site does the exact opposite:
+1. **Raw Delivery:** The server just holds raw `.mdx` files.
+2. **On-The-Fly Compilation:** The browser compiles them the millisecond you click on them.
+3. **Scoped State:** We can write interactive Preact code directly inside our blog posts!
+
+### 📊 Active Markdown Features:
+
+Here is a quick look at what we can do natively:
+- [x] Write standard GitHub Flavored Markdown.
+- [x] Inject live code blocks with syntax highlighting.
+- [x] Run full UI components.
+
+### 💻 Live Component Example
+
+Below is a custom `<Claps />` component written right here inside this markdown file. Go ahead and click it to see Preact's state reactivity in action:
+
+<Claps />
+
+---
+
+### ⌨️ Code Block Test
+
+Here is a quick snippet showing how you can easily add code to your posts:
+
+```javascript
+// This will be styled beautifully by Prism.js!
+const author = "MDX Gunner";
+console.log(`Hello from ${author}`);
+```
+
+
+Thanks for stopping by. To get back to the main list of articles, just click the "Home" link in the header or the back button in your browser!
+
+
+---
+
+### 💡 Why this is a great intro post:
+* **The `<Claps />` Hook:** This directly uses Method 1 from our README instructions (full URL import), proving to anyone reading your source code that your CDN hook setup is working beautifully.
+* **The Code Block:** This will trigger the `Prism.highlightAllUnder(this)` line we added to your JavaScript component, giving you beautiful syntax colors.
+
+Now you have a full working blog skeleton with an index shell, a database, a static page, and a live blog post. 

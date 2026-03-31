@@ -1,0 +1,8 @@
+[
+  {
+    "id": "intro",
+    "title": "Welcome to MDX Gun",
+    "date": "2026-03-31",
+    "excerpt": "Learn how we built an in-browser MDX renderer utilizing Custom Elements and Preact without heavy bundlers."
+  }
+]
